@@ -1,139 +1,201 @@
-# LibMuseTrack-Q Native PHP Prototype Plan
+# LibMuseTrack-Q Native PHP Development Planning
 
 ## Summary
-Create a native PHP + MySQL prototype for **LibMuseTrack-Q**, based on the provided documentation. The prototype will focus on a working MVP suitable for presentation and early testing, using **Bootstrap CSS**, **Font Awesome icons**, and a **70/20/10 color ratio**.
 
-The prototype will cover web and kiosk-style workflows for library and museum operations: registration, appointments, QR-based verification, borrowing/returns, fines, dashboards, and reports.
+Develop **LibMuseTrack-Q**, a web and kiosk-based Library and Museum Management System for Sultan Kudarat Provincial Library and Museum using **native PHP**, **MySQL**, **Tailwind CSS**, **external custom CSS when needed**, **modal components**, and **Font Awesome icons**. The system will support visitor registration, member management, appointments, QR/code-based verification, book borrowing and returns, fines, dashboards, feedback, and reports.
 
-## Key Implementation Direction
-- Use **native PHP 8**, **MySQL**, **HTML**, **CSS**, **JavaScript**, **Bootstrap**, and **Font Awesome**.
-- Use a simple MVC-like folder structure:
-  - `config/` for database connection and app settings
-  - `includes/` for shared header, sidebar, footer, auth guards
-  - `modules/` for each feature area
-  - `assets/` for CSS, JS, images, and icons
-- Use Bootstrap components for layout, tables, modals, forms, alerts, badges, cards, and responsive grids.
-- Use Font Awesome icons for navigation and action buttons.
-- Apply 70/20/10 color ratio:
-  - **70% primary neutral/base:** light background, white content areas, dark readable text
-  - **20% secondary brand color:** official-looking blue/teal for sidebar, headers, and main controls
-  - **10% accent color:** gold/yellow or green for QR, success states, highlights, and important actions
+## Key Stack And Structure
 
-## Core Prototype Modules
-- **Authentication and Roles**
-  - Admin
-  - Library Staff
-  - Museum Staff
-  - Borrower/Member
-  - Visitor/Kiosk user
-- **Dashboard**
-  - Total appointments
-  - Registered visitors and members
-  - Fines collection
-  - Library and museum visits
-  - Borrowed and returned books
-- **Library Management**
-  - Book records
-  - Book inventory status
-  - Borrower/member records
-  - Borrow book transaction
-  - Return book transaction
-  - Overdue and fine tracking
-- **Museum Management**
-  - Artifact/exhibit records
-  - Museum visit records
-  - Appointment monitoring
-- **Visitor and Appointment Module**
-  - Visitor registration
-  - Appointment request form
-  - Appointment status tracking
-  - Appointment slip with QR code placeholder
-- **Electronic Logbook**
-  - QR/manual check-in
-  - QR/manual check-out
-  - Visitor attendance history
-  - Appointment verification screen
-- **QR Features**
-  - Member ID QR placeholder
-  - Appointment QR placeholder
-  - QR verification page for kiosk flow
-  - For prototype, QR can be generated using stored unique codes or rendered as placeholder QR images until the scanner flow is finalized.
-- **Email and Feedback**
-  - Appointment confirmation screen
-  - Email notification placeholder
-  - Client satisfaction form
-- **Reports**
-  - List of books
-  - List of museum artifacts
-  - List of borrowers
-  - Book inventory
-  - Borrowed and returned books
-  - Fines collection
-  - Appointment list
-  - Visitor logbook report
-  - Member ID and appointment slip printable views
+* Use native PHP with a simple modular structure:
 
-## Database Planning
-Use MySQL tables for:
-- `users`
-- `roles`
-- `members`
-- `visitors`
-- `books`
-- `book_transactions`
-- `fines`
-- `artifacts`
-- `appointments`
-- `logbook_entries`
-- `feedback`
-- `notifications`
+  * `config/`
+  * `includes/`
+  * `session/`
+  * `assets/`
+  * `admin/`
+  * `library/`
+  * `museum/`
+  * `visitor/`
+  * `kiosk/`
+  * `reports/`
 
-Each table should include basic audit fields such as `created_at`, `updated_at`, and status fields where needed.
+* Use MySQL tables for:
 
-## Main Screens
-- Login page
-- Admin dashboard
-- Staff dashboard
-- Kiosk home screen
-- Visitor registration page
-- Appointment form
-- Appointment verification page
-- Member profile page
-- Book inventory page
-- Borrow book page
-- Return book page
-- Fines page
-- Artifact management page
-- Electronic logbook page
-- Reports page
-- Printable member ID with QR
-- Printable appointment slip with QR
+  * users
+  * roles
+  * members
+  * visitors
+  * books
+  * artifacts
+  * appointments
+  * logbook entries
+  * borrowing transactions
+  * fines
+  * feedback
+  * notifications
 
-## Prototype Priorities
-1. Build shared layout, navigation, role-based dashboard, and database connection.
-2. Build CRUD screens for books, artifacts, members, visitors, and appointments.
-3. Build borrowing, returning, fines, and logbook flows.
-4. Add QR placeholder/generation flow for members and appointments.
-5. Add dashboard counters and report pages.
-6. Add print views for member ID and appointment slip.
-7. Polish UI using Bootstrap, Font Awesome, and the 70/20/10 color system.
+* Use **Tailwind CSS** for:
+
+  * responsive layouts
+  * dashboard cards
+  * sidebar navigation
+  * forms
+  * buttons
+  * tables
+  * badges
+  * alerts
+  * modal designs
+  * kiosk-friendly screens
+  * print-friendly layouts
+
+* Use **Font Awesome** for:
+
+  * sidebar icons
+  * dashboard card icons
+  * action buttons
+  * status indicators
+  * report actions
+  * QR/code actions
+
+* Use `assets/css/style.css` only for:
+
+  * custom 70/20/10 color system
+  * reusable design polish
+  * print styles
+  * kiosk screen adjustments
+  * custom animations or overrides
+
+## Development Phases
+
+### Phase 1.1: Project Setup And Base Layout
+
+Set up the native PHP project structure, database connection, reusable header, sidebar, footer, session helpers, and login/logout flow.
+
+### Phase 1.2: Roles And Access Control
+
+Create role-based access for Admin, Library Staff, Museum Staff, Borrower/Member, and Visitor/Kiosk users. Restrict pages based on role.
+
+### Phase 1.3: Tailwind UI Foundation
+
+Create the main Tailwind layout, dashboard shell, responsive sidebar navigation with Font Awesome icons, reusable modal templates, form styles, table styles, alert messages, badges, and kiosk-friendly screens.
+
+### Phase 2.1: Library And Museum Information Management
+
+Build CRUD modules for books, book inventory, museum artifacts, exhibits, and basic library/museum information using Tailwind-styled tables, forms, and modals.
+
+### Phase 2.2: Visitor Registration
+
+Build visitor registration for web and kiosk use, including personal information, visit purpose, and visitor record storage.
+
+### Phase 2.3: Borrower And Member Management
+
+Build member registration, member profiles, borrower records, QR/member code assignment, and printable member ID layout.
+
+### Phase 2.4: Fines Management
+
+Build fine records, overdue tracking, fine status, payment status, and fines collection monitoring.
+
+### Phase 3.1: Book Borrowing Workflow
+
+Allow registered members to request or borrow available books. Staff can approve transactions, assign due dates, and update book availability.
+
+### Phase 3.2: Book Return Workflow
+
+Allow staff to process returned books, update transaction status, restore book availability, and compute overdue fines when needed.
+
+### Phase 3.3: Borrowing Transaction Modals
+
+Use Tailwind-styled modal components for borrow approval, return confirmation, fine details, transaction viewing, and delete/archive confirmations.
+
+### Phase 4.1: Appointment Scheduling
+
+Build appointment forms for library and museum visits where visitors can choose schedule, purpose, and service type.
+
+### Phase 4.2: Appointment Approval And Monitoring
+
+Allow staff/admin to approve, reject, update, and monitor scheduled appointments, including daily visitor capacity.
+
+### Phase 4.3: Appointment Slip With QR/Code
+
+Generate an appointment slip containing appointment details and a QR/code placeholder for verification.
+
+### Phase 5.1: Electronic Logbook
+
+Build a logbook module for visitor check-in and check-out, with manual code entry as the first working QR verification method.
+
+### Phase 5.2: Appointment Verification
+
+Create kiosk/staff verification screens that validate member IDs or appointment codes before check-in.
+
+### Phase 5.3: Visit History
+
+Record visit date, time in, time out, visitor/member identity, purpose, and verification method.
+
+### Phase 6.1: Email Notification Placeholder
+
+Create notification records for appointment confirmation, reminders, borrowing updates, overdue notices, and feedback links. Email may begin as a placeholder or logged notification for MVP.
+
+### Phase 6.2: Client Satisfaction Feedback
+
+Create feedback forms using rating fields and comments. Store responses for evaluation of functionality, acceptability, and reliability.
+
+### Phase 7.1: Admin Dashboard
+
+Display Tailwind dashboard cards and chart sections for total appointments, registered visitors, members, fines collection, library visits, museum visits, borrowed books, and returned books.
+
+### Phase 7.2: Staff Dashboards
+
+Create role-specific dashboards for library staff and museum staff showing only relevant records and actions.
+
+### Phase 8.1: Reports Module
+
+Generate tabular reports for books, museum artifacts, borrowers, book inventory, borrowed/returned books, fines collection, appointment lists, and visitor logbook records.
+
+### Phase 8.2: Printable Outputs
+
+Create printable member ID with QR/code, appointment slip with QR/code, borrowing slip, return slip, and fines report.
+
+### Phase 9.1: System Testing
+
+Test login, role restrictions, CRUD operations, registration, appointment creation, approval, QR/code verification, borrowing, returning, fines, logbook, reports, and dashboards.
+
+### Phase 9.2: User Evaluation
+
+Prepare the system for evaluation by administrators, library staff, museum staff, borrowers/members, and visitors using functionality, acceptability, and reliability criteria.
+
+### Phase 9.3: Final Polish
+
+Improve responsive layouts, modal consistency, Font Awesome icon usage, table filters, form validation, empty states, print layouts, kiosk screens, and dashboard readability.
+
+## Public Interfaces And Data Flow
+
+* Login routes authenticate users and redirect by role.
+* Admin manages users, roles, reports, dashboard, and all records.
+* Library staff manages books, borrowers, borrowing/returning, fines, and library reports.
+* Museum staff manages artifacts, appointments, visitor verification, logbook, and museum reports.
+* Visitors/members register, schedule appointments, receive appointment/member codes, check in/out, and submit feedback.
+* Kiosk screens support registration, appointment verification, and manual QR/code entry.
 
 ## Test Plan
-- Confirm each role can access only its intended pages.
-- Confirm visitor and member registration saves correctly.
-- Confirm appointment creation, approval, and verification flow.
-- Confirm borrowing and return transactions update book availability.
-- Confirm overdue/fine records display correctly.
-- Confirm check-in/check-out records appear in the electronic logbook.
-- Confirm dashboard counters match database records.
-- Confirm report pages show correct filtered data.
-- Confirm printable member ID and appointment slip display QR placeholders correctly.
-- Confirm pages are responsive on desktop, tablet, and kiosk-sized displays.
+
+* Verify each role can access only allowed modules.
+* Verify visitor, borrower, book, artifact, and appointment records save correctly.
+* Verify borrow and return transactions update book availability.
+* Verify overdue records generate correct fines.
+* Verify appointment approval creates a valid appointment slip/code.
+* Verify check-in and check-out records appear in the electronic logbook.
+* Verify dashboard totals match database records.
+* Verify all report pages display correct filtered data.
+* Verify Tailwind modals work for create, edit, view, confirm, and delete/archive actions.
+* Verify print pages are clean and readable.
+* Verify layout works on desktop, tablet, and kiosk-style screens.
 
 ## Assumptions
-- The first prototype should be a **functional MVP**, not just static mockups.
-- The app will be built for local XAMPP first.
-- MySQL will be used as the database.
-- Bootstrap and Font Awesome may be loaded locally or through CDN depending on internet availability.
-- Email sending may start as a placeholder/logged notification in the prototype.
-- QR scanning can start with manual code entry or generated QR placeholders, then be upgraded to real scanner support later.
+
+* The first build is a functional local XAMPP MVP.
+* MySQL is the database.
+* Tailwind CSS will be used as the main UI framework.
+* QR scanning can start with generated/manual unique codes, then be upgraded to real scanner support.
+* Email can start as a logged notification or placeholder if SMTP is not yet configured.
+* Font Awesome may be loaded by CDN or local assets depending on availability.
+* Tailwind may be loaded through CDN for faster MVP development or compiled locally for final deployment.

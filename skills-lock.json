@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "php-pro": {
+      "source": "sickn33/antigravity-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/php-pro/SKILL.md",
+      "computedHash": "893949cfef9ec87a5dc704a2cae8d126b422b402b255c65fee4d48b5ee44362c"
+    }
+  }
+}

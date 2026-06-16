@@ -1,0 +1,17 @@
+{
+    "name": "libmusetrack/q",
+    "description": "Native PHP library and museum management system",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "endroid/qr-code": "^6.0",
+        "phpmailer/phpmailer": "^6.10",
+        "vlucas/phpdotenv": "5.6"
+    },
+    "authors": [
+        {
+            "name": "Vonnnnnnnnn05",
+            "email": "vonessonvergara@sksu.edu.ph"
+        }
+    ]
+}
